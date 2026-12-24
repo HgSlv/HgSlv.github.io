@@ -8,7 +8,7 @@ Earth has company too: the Moon (true distance, tidally locked) plus the ISS and
 
 Around them swarm all ~17,000 active satellites (blue: low orbit, green: medium, orange: geostationary), from a [CelesTrak](https://celestrak.org) snapshot. Refresh it with `node scripts/update-satellites.mjs`.
 
-The Earth and Moon textures are from [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0).
+The Earth, Moon, Sun, Mercury and stars textures are from [Solar System Scope](https://www.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The Mars and Venus textures come from the three-js-games example above.
 
 The city stops use two models from Sketchfab, each compressed for the web and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
 
