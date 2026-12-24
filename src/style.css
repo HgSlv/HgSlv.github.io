@@ -1,0 +1,482 @@
+:root {
+  color-scheme: dark;
+  --surface: rgb(13 17 23 / 0.92);
+  --text: #e6e8eb;
+  --muted: #aab2bd;
+  --accent: #e9d27a;
+  --dot: #6b7480;
+  --panel-right: 31.5rem;
+  --galaxy-ratio: 1.0245;
+  /* The Sun's position in milky-way.jpg. */
+  --sun-x: 50%;
+  --sun-y: 69.8%;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100dvh;
+  background: #000;
+}
+
+.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  outline: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.galaxy-view .webgl {
+  opacity: 0;
+  transition-duration: 0.35s;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--dot);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 3;
+}
+
+.full-cv-button {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.panel {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 3rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--text);
+  background: var(--surface);
+}
+
+.panel-body {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.panel-footer {
+  flex: none;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.dots span.active {
+  background: var(--accent);
+}
+
+.cv-section > * + *,
+.cv-section li + li,
+.cv-header > div > * + * {
+  margin-top: 0.75rem;
+}
+
+.cv-section > h3 {
+  margin-top: 1rem;
+}
+
+.cv-section > h3 + ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.cv-section > h3 + ul > li + li {
+  margin-top: 0;
+}
+
+h1,
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+p,
+li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.meta {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cv-section ul {
+  padding-left: 1.25rem;
+}
+
+.cv-section ul:has(> li > a:only-child),
+.cv-section .links {
+  padding-left: 0;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.cv-section .links li + li {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.cv-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cv-header img {
+  border-radius: 50%;
+}
+
+.full-cv {
+  box-sizing: border-box;
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: none;
+}
+
+.full-cv::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.full-cv .cv-section {
+  margin-top: 1.5rem;
+}
+
+.label-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.skill-label,
+.skill-tag {
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgb(13 17 23 / 0.85);
+}
+
+.skill-label {
+  margin-left: 1rem;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.skill-tag {
+  white-space: pre;
+  line-height: 1.3;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.skill-label.earlier {
+  color: var(--muted);
+}
+
+.skill-tag.latest {
+  color: var(--text);
+}
+
+.galaxy {
+  position: fixed;
+  inset: 0 0 0 var(--panel-right);
+  overflow: hidden;
+  container-type: size;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease-out,
+    visibility 0s 0.3s;
+}
+
+.galaxy-view .galaxy {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 0.6s ease-out 0.25s,
+    visibility 0s;
+}
+
+.galaxy-instant .galaxy,
+.galaxy-instant .webgl {
+  transition: none;
+}
+
+.galaxy-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(100cqw, 100cqh * var(--galaxy-ratio));
+  aspect-ratio: var(--galaxy-ratio);
+}
+
+.galaxy-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.8);
+}
+
+.galaxy-sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+}
+
+.sun-ring {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  translate: -50% -50%;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgb(13 17 23 / 0.5),
+    inset 0 0 0 1px rgb(13 17 23 / 0.5);
+}
+
+.galaxy-sun .skill-tag {
+  position: absolute;
+  top: 14px;
+  translate: -50% 0;
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 1.6s forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    visibility: hidden;
+  }
+
+  .webgl,
+  .galaxy,
+  .galaxy-view .webgl,
+  .galaxy-view .galaxy {
+    transition: none;
+  }
+}
+
+/* The page is the plain CV until the scene has started, and while printing. */
+html.plain .webgl,
+html.plain .galaxy,
+html.plain .panel,
+html.plain #open-full-cv,
+html.plain .skip-link,
+html.plain .label-layer,
+html.plain #close-full-cv {
+  display: none;
+}
+
+html.plain,
+html.plain body {
+  height: auto;
+  overflow: auto;
+}
+
+html.plain body {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* A closed dialog is display: none, so this must win. */
+html.plain .full-cv {
+  display: block !important;
+  position: static;
+  width: auto;
+  max-width: 40rem;
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background: none;
+  color: inherit;
+}
+
+html.plain h1 {
+  font-size: 1.75rem;
+}
+
+html.plain h2 {
+  font-size: 1.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--muted);
+}
+
+html.plain h3.meta {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+html.plain .cv-header img {
+  max-width: 100%;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 16mm 18mm;
+  }
+
+  html {
+    font-size: 10.5pt;
+    background: #fff;
+  }
+
+  html.plain body {
+    background: #fff;
+    color: #000;
+    font-family: system-ui, sans-serif;
+  }
+
+  .meta {
+    color: #444;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: block;
+  }
+
+  .links li {
+    display: inline-block;
+    margin-right: 1rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .cv-header {
+    break-after: avoid;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+
+  .cv-header img {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .galaxy {
+    inset: 0 0 45dvh;
+  }
+
+  .galaxy-frame {
+    width: min(100cqw, 100cqh * var(--galaxy-ratio));
+  }
+
+  .panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 45dvh;
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="plain">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hugo da Silva, Senior Full Stack Software Engineer</title>
+    <meta
+      name="description"
+      content="Hugo da Silva, Senior Full Stack Software Engineer. Checkout, payments and third-party integrations at INTERSPORT Digital in Heilbronn, ePages in Hamburg and Moloni in Lisbon."
+    />
+    <meta
+      property="og:title"
+      content="Hugo da Silva, Senior Full Stack Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Hugo da Silva, Senior Full Stack Software Engineer. Checkout, payments and third-party integrations at INTERSPORT Digital in Heilbronn, ePages in Hamburg and Moloni in Lisbon."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="./favicon.ico" />
+  </head>
+  <body>
+    <button id="skip-to-full-cv" class="skip-link" type="button">
+      Skip to full CV
+    </button>
+    <canvas id="scene" class="webgl"></canvas>
+    <div
+      class="galaxy"
+      role="img"
+      aria-label="Illustration of the Milky Way seen from above, with the Sun's position marked"
+    >
+      <div class="galaxy-frame">
+        <img src="./milky-way.jpg" alt="" />
+        <div class="galaxy-sun">
+          <span class="sun-ring"></span>
+          <span class="skill-tag">Sun, 26,000 light-years from the centre</span>
+        </div>
+      </div>
+    </div>
+    <main id="panel" class="panel">
+      <div
+        id="panel-body"
+        class="panel-body"
+        tabindex="0"
+        aria-label="Section content"
+      ></div>
+      <footer class="panel-footer">
+        <div id="panel-dots" class="dots" aria-hidden="true"></div>
+        <p id="panel-status" class="visually-hidden" aria-live="polite"></p>
+      </footer>
+    </main>
+    <button id="open-full-cv" class="full-cv-button" type="button">
+      Full CV
+    </button>
+    <dialog id="full-cv" class="full-cv" aria-label="Full CV">
+      <button id="close-full-cv" type="button">Close</button>
+      <div id="full-cv-content"><!-- full-cv --></div>
+    </dialog>
+    <script type="module" src="./script.ts"></script>
+  </body>
+</html>
