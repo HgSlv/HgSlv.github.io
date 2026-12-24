@@ -168,12 +168,10 @@ export const sections: readonly Section[] = [
         items: [
           {
             text: "React Portfolio Allocator and rebalancer",
-            url: "https://frosty-shockley-934976.netlify.app/",
             note: "A responsive website designed to help allocate capital and rebalance according to specific percentages. It uses a scraping API and React frontend",
           },
           {
             text: "Advent of code Bingo",
-            url: "https://github.com/HgSlv/adventOfCode_2021/blob/master/4_2_example.pm",
             note: "Basically a Bingo game for https://adventofcode.com/2021/day/4. Shows coding style and naming",
           },
         ],
