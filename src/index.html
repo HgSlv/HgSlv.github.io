@@ -53,6 +53,29 @@
         <div id="panel-dots" class="dots" aria-hidden="true"></div>
         <p id="panel-status" class="visually-hidden" aria-live="polite"></p>
       </footer>
+      <div id="gesture-cue" class="gesture-cue" aria-hidden="true">
+        <svg class="cue-touch" width="40" height="56" viewBox="0 0 40 56">
+          <path d="M12 10l8-7 8 7" />
+          <rect
+            class="cue-trail"
+            x="18.5"
+            y="18"
+            width="3"
+            height="28"
+            rx="1.5"
+          />
+          <circle class="cue-finger" cx="20" cy="46" r="8" />
+        </svg>
+        <svg class="cue-mouse" width="64" height="56" viewBox="0 0 64 56">
+          <rect x="6" y="3" width="24" height="38" rx="12" />
+          <path class="cue-wheel" d="M18 10v7" />
+          <path d="M12 47l6 6 6-6" />
+          <g class="cue-key">
+            <rect x="38" y="15" width="24" height="24" rx="4" />
+            <path d="M50 21v12M45 28l5 5 5-5" />
+          </g>
+        </svg>
+      </div>
     </main>
     <button id="open-full-cv" class="full-cv-button" type="button">
       Full CV
@@ -62,6 +85,18 @@
       <div id="full-cv-content"><!-- full-cv --></div>
     </dialog>
     <button id="view-in-3d" class="scene-loading" type="button" hidden>
+      <svg
+        class="planet"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <circle class="planet-orbit" cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="5" stroke-width="1.5" />
+        <ellipse cx="12" cy="12" rx="2" ry="5" />
+        <circle class="planet-moon" cx="12" cy="2" r="2" />
+      </svg>
       View in 3D
     </button>
     <script type="module" src="./main.ts"></script>

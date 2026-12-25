@@ -17,6 +17,7 @@ function createDots(count: number, container: HTMLElement): HTMLElement[] {
 export function createPanel(sections: readonly Section[]): Panel {
   const body = byId("panel-body");
   const status = byId("panel-status");
+  const cue = byId("gesture-cue");
   const dots = createDots(sections.length, byId("panel-dots"));
 
   return {
@@ -24,6 +25,8 @@ export function createPanel(sections: readonly Section[]): Panel {
       body.innerHTML = renderSection(sections[index]);
       body.scrollTop = 0;
       dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+      // Anyone past the intro knows how to move on.
+      if (index > 0) cue.remove();
       if (announce) {
         status.textContent = `${sections[index].heading}, ${index + 1} of ${sections.length}`;
       }

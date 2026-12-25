@@ -10,6 +10,7 @@ const READING_SCROLL = 0.25;
 
 const status = byId("scene-loading");
 const viewButton = byId<HTMLButtonElement>("view-in-3d");
+const planet = viewButton.querySelector("svg")!;
 
 void openScene({
   // Imported here so the CV and the status don't wait for three.js, and so
@@ -20,7 +21,9 @@ void openScene({
     return revealScene;
   },
   indicate: (loading) => {
-    status.textContent = loading ? "Loading 3D view…" : "";
+    status.replaceChildren(
+      ...(loading ? [planet.cloneNode(true), "Loading 3D view…"] : []),
+    );
   },
   limitMs: LOADING_LIMIT_MS,
   isReading: () => window.scrollY > window.innerHeight * READING_SCROLL,
