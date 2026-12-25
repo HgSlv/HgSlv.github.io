@@ -20,6 +20,7 @@ export interface Section {
   heading: string;
   meta?: string;
   avatar?: true;
+  hidden?: true;
   paragraphs?: string[];
   bullets?: string[];
   groups?: Group[];
@@ -47,7 +48,7 @@ export function contactLinks({ email, pdf }: Contact): Link[] {
 const SUMMARY =
   "For 13 years I’ve built the e-commerce systems where the money moves: checkouts, payments and the integrations merchants depend on.";
 
-export const sections: readonly Section[] = [
+const allSections: readonly Section[] = [
   {
     id: "intro",
     level: 1,
@@ -161,6 +162,7 @@ export const sections: readonly Section[] = [
   },
   {
     id: "projects",
+    hidden: true,
     level: 2,
     heading: "Projects",
     groups: [
@@ -168,12 +170,10 @@ export const sections: readonly Section[] = [
         items: [
           {
             text: "React Portfolio Allocator and rebalancer",
-            url: "https://frosty-shockley-934976.netlify.app/",
             note: "A responsive website designed to help allocate capital and rebalance according to specific percentages. It uses a scraping API and React frontend",
           },
           {
             text: "Advent of code Bingo",
-            url: "https://github.com/HgSlv/adventOfCode_2021/blob/master/4_2_example.pm",
             note: "Basically a Bingo game for https://adventofcode.com/2021/day/4. Shows coding style and naming",
           },
         ],
@@ -201,3 +201,5 @@ export const sections: readonly Section[] = [
     links: contactLinks(contact),
   },
 ];
+
+export const sections = allSections.filter(({ hidden }) => !hidden);

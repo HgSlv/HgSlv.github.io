@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { contactLinks, sections } from "./cv";
 
 describe("sections", () => {
-  it("lists the sections in order", () => {
+  it("lists the visible sections in order", () => {
     const ids = sections.map(({ id }) => id);
     expect(ids).toEqual([
       "intro",
@@ -11,7 +11,6 @@ describe("sections", () => {
       "epages",
       "intersport",
       "skills",
-      "projects",
       "more",
     ]);
   });

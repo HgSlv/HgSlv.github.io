@@ -45,7 +45,6 @@ describe("renderAll", () => {
       "Moloni, Lisbon",
       "Education",
       "Skills",
-      "Projects",
       "Languages and interests",
     ]);
   });
