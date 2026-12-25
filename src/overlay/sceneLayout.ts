@@ -19,5 +19,8 @@ export function showSceneLayout(start: () => void): void {
     "(prefers-reduced-motion: reduce)",
   ).matches;
   if (reducedMotion || !("startViewTransition" in document)) change();
-  else document.startViewTransition(change);
+  else {
+    // In a hidden tab the browser skips the fade and rejects this; the switch still happens.
+    document.startViewTransition(change).ready.catch(() => {});
+  }
 }
