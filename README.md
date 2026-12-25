@@ -1,6 +1,6 @@
 # HgSlv CV
 
-Personal CV of Hugo da Silva, built on a 3D solar-system scene (Three.js, Vite, TypeScript). Work in progress.
+Personal CV of Hugo da Silva, built on a 3D solar-system scene (Three.js, Vite, TypeScript). See it live at <https://hgslv.github.io>.
 
 Big shoutout to the folks over at [SuboptimalEng's three-js-games](https://github.com/SuboptimalEng/three-js-games.git) for their awesome Three.js example.
 
