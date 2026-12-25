@@ -21,8 +21,8 @@ describe("shouldPlay", () => {
   });
 
   it("does not gather when arriving at skills from a later section or elsewhere", () => {
-    expect(shouldPlay(at("projects"), at("skills")).gather).toBe(false);
-    expect(shouldPlay(at("skills"), at("projects")).gather).toBe(false);
+    expect(shouldPlay(at("more"), at("skills")).gather).toBe(false);
+    expect(shouldPlay(at("skills"), at("more")).gather).toBe(false);
   });
 
   it("plays nothing on the initial load, even on a job section or skills", () => {

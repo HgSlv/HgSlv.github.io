@@ -20,6 +20,7 @@ export interface Section {
   heading: string;
   meta?: string;
   avatar?: true;
+  hidden?: true;
   paragraphs?: string[];
   bullets?: string[];
   groups?: Group[];
@@ -47,7 +48,7 @@ export function contactLinks({ email, pdf }: Contact): Link[] {
 const SUMMARY =
   "For 13 years I’ve built the e-commerce systems where the money moves: checkouts, payments and the integrations merchants depend on.";
 
-export const sections: readonly Section[] = [
+const allSections: readonly Section[] = [
   {
     id: "intro",
     level: 1,
@@ -161,6 +162,7 @@ export const sections: readonly Section[] = [
   },
   {
     id: "projects",
+    hidden: true,
     level: 2,
     heading: "Projects",
     groups: [
@@ -199,3 +201,5 @@ export const sections: readonly Section[] = [
     links: contactLinks(contact),
   },
 ];
+
+export const sections = allSections.filter(({ hidden }) => !hidden);
