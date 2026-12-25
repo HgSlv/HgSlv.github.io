@@ -6,6 +6,7 @@
   --accent: #e9d27a;
   --dot: #6b7480;
   --panel-right: 31.5rem;
+  --loading-bar: 2.25rem;
   --galaxy-ratio: 1.0245;
   /* The Sun's position in milky-way.jpg. */
   --sun-x: 50%;
@@ -405,7 +406,70 @@ html.plain .cv-header img {
   max-width: 100%;
 }
 
+/* A bar along the bottom edge; the page grows by its height so the last line scrolls clear. */
+.scene-loading:not(:empty) {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  box-sizing: border-box;
+  height: var(--loading-bar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: #0d1117;
+  border-top: 1px solid var(--dot);
+}
+
+.scene-loading:not(:empty)::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+
+html.plain:has(.scene-loading:not(:empty)) {
+  scroll-padding-bottom: var(--loading-bar);
+}
+
+html.plain:has(.scene-loading:not(:empty)) body {
+  padding-bottom: var(--loading-bar);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-loading:not(:empty)::before {
+    animation: none;
+  }
+}
+
+/* Wide enough for a box beside the 40rem CV column. */
+@media (min-width: 64rem) {
+  .scene-loading:not(:empty) {
+    inset: auto 1.5rem 1.5rem auto;
+    padding: 0 0.75rem;
+    border: 1px solid var(--dot);
+  }
+}
+
 @media print {
+  .scene-loading:not(:empty) {
+    display: none;
+  }
+
+  html.plain:has(.scene-loading:not(:empty)) body {
+    padding-bottom: 0;
+  }
+
   @page {
     size: auto;
     margin: 16mm 18mm;

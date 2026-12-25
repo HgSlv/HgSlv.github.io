@@ -1,9 +1,9 @@
-import "./style.css";
 import * as THREE from "three";
 import { createDirector } from "./camera/director";
 import { poseOf } from "./camera/tween";
 import { stops, type Stop } from "./camera/stops";
-import SceneInit from "./scene/SceneInit";
+import { textureLoaded } from "./loadColorTexture";
+import SceneInit, { STARS_TEXTURE } from "./scene/SceneInit";
 import {
   solarSystem,
   earth,
@@ -11,6 +11,7 @@ import {
   tick,
   setCityFill,
 } from "./solar-system/solarSystem";
+import { EARTH } from "./solar-system/bodies";
 import { createMarkers } from "./places/markers";
 import { createMonuments } from "./places/monuments";
 import { cityStops, type CityStop } from "./places/places";
@@ -32,7 +33,6 @@ const GALAXY_FADE_PROGRESS = 0.7;
 
 // If WebGL is unavailable this throws and the page keeps its plain CV layout.
 const sceneInit = new SceneInit(solarSystem);
-showSceneLayout();
 const timer = new THREE.Timer();
 timer.connect(document);
 
@@ -116,7 +116,7 @@ function showGalaxyAtOnce() {
   );
 }
 
-sceneInit.onEachFrame((timestamp) => {
+function updateFrame(timestamp: number) {
   timer.update(timestamp);
   tick(Math.min(timer.getDelta(), MAX_FRAME_SECONDS));
   director.update(timestamp / 1000);
@@ -125,24 +125,36 @@ sceneInit.onEachFrame((timestamp) => {
   const city = cityStops[currentSectionId];
   if (city) monuments.faceCamera(city.place, sceneInit.camera);
   updateGalaxyView();
-});
+}
 
 let previousIndex: number | undefined;
 
-startJourney({
-  ids: sections.map(({ id }) => id),
-  canvas: byId("scene"),
-  panelBody: byId("panel-body"),
-  fullCv: setUpFullCv(),
-  show: (index, announce) => {
-    panel.show(index, announce);
-    const { id } = sections[index];
-    if (previousIndex === undefined && id === "more") showGalaxyAtOnce();
-    currentSectionId = id;
-    markers.show(cityStops[id]?.place ?? null);
-    setCityFill(id in cityStops);
-    playTransition(previousIndex, index);
-    previousIndex = index;
-    director.moveTo(stopFor(id));
-  },
-});
+export const sceneReady = Promise.all([
+  textureLoaded(EARTH.texture),
+  textureLoaded(STARS_TEXTURE),
+]);
+
+function startScene() {
+  sceneInit.onEachFrame(updateFrame);
+  startJourney({
+    ids: sections.map(({ id }) => id),
+    canvas: byId("scene"),
+    panelBody: byId("panel-body"),
+    fullCv: setUpFullCv(),
+    show: (index, announce) => {
+      panel.show(index, announce);
+      const { id } = sections[index];
+      if (previousIndex === undefined && id === "more") showGalaxyAtOnce();
+      currentSectionId = id;
+      markers.show(cityStops[id]?.place ?? null);
+      setCityFill(id in cityStops);
+      playTransition(previousIndex, index);
+      previousIndex = index;
+      director.moveTo(stopFor(id));
+    },
+  });
+}
+
+export function revealScene(): void {
+  showSceneLayout(startScene);
+}
