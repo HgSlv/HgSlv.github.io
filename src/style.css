@@ -6,7 +6,7 @@
   --accent: #e9d27a;
   --dot: #6b7480;
   --panel-right: 31.5rem;
-  --loading-bar: 2.25rem;
+  --loading-bar: 2.75rem;
   --galaxy-ratio: 1.0245;
   /* The Sun's position in milky-way.jpg. */
   --sun-x: 50%;
@@ -406,8 +406,8 @@ html.plain .cv-header img {
   max-width: 100%;
 }
 
-/* A bar along the bottom edge; the page grows by its height so the last line scrolls clear. */
-.scene-loading:not(:empty) {
+/* The status, then the button in its place: a bar along the bottom edge. The page grows by its height so the last line scrolls clear. */
+.scene-loading:not(:empty, [hidden]) {
   position: fixed;
   inset: auto 0 0;
   z-index: 1;
@@ -420,10 +420,13 @@ html.plain .cv-header img {
   font-size: 0.875rem;
   color: var(--text);
   background: #0d1117;
-  border-top: 1px solid var(--dot);
+  border: solid var(--dot);
+  border-width: 1px 0 0;
+  width: 100%;
+  outline-offset: -4px;
 }
 
-.scene-loading:not(:empty)::before {
+#scene-loading:not(:empty)::before {
   content: "";
   width: 0.5rem;
   height: 0.5rem;
@@ -459,35 +462,36 @@ html.plain .cv-header img {
   animation: view-in 250ms ease-out 150ms both;
 }
 
-html.plain:has(.scene-loading:not(:empty)) {
+html.plain:has(.scene-loading:not(:empty, [hidden])) {
   scroll-padding-bottom: var(--loading-bar);
 }
 
-html.plain:has(.scene-loading:not(:empty)) body {
+html.plain:has(.scene-loading:not(:empty, [hidden])) body {
   padding-bottom: var(--loading-bar);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-loading:not(:empty)::before {
+  #scene-loading:not(:empty)::before {
     animation: none;
   }
 }
 
 /* Wide enough for a box beside the 40rem CV column. */
 @media (min-width: 64rem) {
-  .scene-loading:not(:empty) {
+  .scene-loading:not(:empty, [hidden]) {
     inset: auto 1.5rem 1.5rem auto;
+    width: auto;
     padding: 0 0.75rem;
-    border: 1px solid var(--dot);
+    border-width: 1px;
   }
 }
 
 @media print {
-  .scene-loading:not(:empty) {
+  .scene-loading:not(:empty, [hidden]) {
     display: none;
   }
 
-  html.plain:has(.scene-loading:not(:empty)) body {
+  html.plain:has(.scene-loading:not(:empty, [hidden])) body {
     padding-bottom: 0;
   }
 
