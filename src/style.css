@@ -438,6 +438,27 @@ html.plain .cv-header img {
   }
 }
 
+/* One view fades out before the other fades in, so their text never overlaps. */
+@keyframes view-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: view-out 150ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: view-in 250ms ease-out 150ms both;
+}
+
 html.plain:has(.scene-loading:not(:empty)) {
   scroll-padding-bottom: var(--loading-bar);
 }
