@@ -5,6 +5,7 @@ import { loadColorTexture } from "../loadColorTexture";
 import { FIELD_OF_VIEW_DEGREES, type Offset } from "../camera/tween";
 import { byId } from "../overlay/dom";
 
+export const STARS_TEXTURE = "2k_stars.jpg";
 const FOLLOW_DISTANCE = 8;
 const NEAR_CLIP = 0.01;
 const MAX_PIXEL_RATIO = 2;
@@ -25,7 +26,7 @@ export default class SceneInit {
   constructor(content: THREE.Object3D) {
     this.scene = new THREE.Scene();
     this.scene.add(content);
-    this.scene.background = loadColorTexture("2k_stars.jpg");
+    this.scene.background = loadColorTexture(STARS_TEXTURE);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: byId<HTMLCanvasElement>("scene"),

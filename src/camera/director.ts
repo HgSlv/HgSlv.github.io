@@ -1,5 +1,6 @@
 import type * as THREE from "three";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { prefersReducedMotion } from "../overlay/dom";
 import type { Stop } from "./stops";
 import {
   centreOffset,
@@ -82,10 +83,8 @@ export function createDirector(
     const toAim = next.aim ?? EARTH_CENTRE;
     if (goal && samePose(goal, to) && previous?.aim === next.aim) return;
     const from = currentPose();
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const duration = animate && goal ? durationFor(from, to, reducedMotion) : 0;
+    const duration =
+      animate && goal ? durationFor(from, to, prefersReducedMotion()) : 0;
     goal = to;
     tween = { from, to, fromAim: aim, toAim, duration };
     tweenProgress = 0;

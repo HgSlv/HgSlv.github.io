@@ -6,6 +6,10 @@
   --accent: #e9d27a;
   --dot: #6b7480;
   --panel-right: 31.5rem;
+  --tap-size: 2.75rem;
+  /* Extends a 24px line to --tap-size. */
+  --tap-overhang: 0.625rem;
+  --scene-notice-height: var(--tap-size);
   --galaxy-ratio: 1.0245;
   /* The Sun's position in milky-way.jpg. */
   --sun-x: 50%;
@@ -63,6 +67,7 @@ button {
   background: var(--surface);
   border: 1px solid var(--dot);
   padding: 0.5rem 0.75rem;
+  min-height: var(--tap-size);
   cursor: pointer;
 }
 
@@ -89,13 +94,15 @@ button {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: calc(1rem - var(--tap-overhang));
   color: var(--text);
   background: var(--surface);
 }
 
 .panel-body {
   overflow-y: auto;
+  /* Holds the last link's tap area, so it adds no scroll. */
+  padding-bottom: var(--tap-overhang);
   scrollbar-width: thin;
   scrollbar-color: var(--muted) transparent;
 }
@@ -184,6 +191,25 @@ li {
 a {
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* The pseudo-element enlarges the tap area without taking any space. */
+@media screen {
+  .cv-section a {
+    display: inline-block;
+    position: relative;
+  }
+
+  .cv-section a::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--tap-overhang)) 0;
+  }
+
+  /* Keeps the tap areas of neighbouring lists apart. */
+  .cv-section ul + .links {
+    margin-top: calc(2 * var(--tap-overhang));
+  }
 }
 
 .cv-header {
@@ -336,7 +362,128 @@ a {
   }
 }
 
+/* Between the globe and the panel on phones, under the globe on wider screens. */
+.gesture-cue {
+  --cue-timing: 1.5s cubic-bezier(0.3, 0, 0.2, 1) 0.8s 3;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  translate: -50% 0;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.gesture-cue svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gesture-cue .cue-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .gesture-cue .cue-touch {
+    display: block;
+  }
+
+  .gesture-cue .cue-mouse {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .gesture-cue {
+    position: fixed;
+    left: calc(var(--panel-right) + (100vw - var(--panel-right)) / 2);
+    bottom: 1.5rem;
+  }
+}
+
+/* Too short to fit under the globe, so beside it. */
+@media (max-height: 30rem) {
+  .gesture-cue {
+    left: auto;
+    right: 1.5rem;
+    translate: none;
+  }
+}
+
+.cue-finger {
+  fill: currentColor;
+  fill-opacity: 0.25;
+  --travel: -28px;
+  animation: cue-slide var(--cue-timing);
+}
+
+.cue-trail {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: cue-trail var(--cue-timing);
+}
+
+.cue-wheel {
+  --travel: 9px;
+  animation: cue-slide var(--cue-timing);
+}
+
+.cue-key {
+  animation: cue-key var(--cue-timing);
+}
+
+@keyframes cue-slide {
+  60% {
+    transform: translateY(var(--travel));
+    opacity: 1;
+  }
+
+  80% {
+    transform: translateY(var(--travel));
+    opacity: 0;
+  }
+
+  81% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes cue-trail {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.6;
+  }
+
+  60% {
+    transform: none;
+    opacity: 0.6;
+  }
+
+  80% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes cue-key {
+  30%,
+  55% {
+    transform: translateY(2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .gesture-cue * {
+    animation: none;
+  }
+
   .rise {
     visibility: hidden;
   }
@@ -405,7 +552,122 @@ html.plain .cv-header img {
   max-width: 100%;
 }
 
+.scene-notice:not(:empty, [hidden]) {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  box-sizing: border-box;
+  height: var(--scene-notice-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: #0d1117;
+  border: solid var(--dot);
+  border-width: 1px 0 0;
+  width: 100%;
+  outline-offset: -4px;
+}
+
+.planet {
+  fill: none;
+  stroke: currentColor;
+}
+
+.planet-orbit {
+  stroke: var(--dot);
+}
+
+.planet-moon {
+  fill: var(--accent);
+  stroke: none;
+  transform-origin: 12px 12px;
+  animation: orbit 1.6s linear infinite;
+}
+
+#view-in-3d .planet-moon {
+  animation: orbit 1.6s ease-in-out 0.25s 2;
+}
+
+#view-in-3d:not([hidden]) {
+  animation: arrive 0.25s ease-out;
+}
+
+#view-in-3d:hover,
+#view-in-3d:focus-visible {
+  border-color: var(--accent);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* One view fades out before the other fades in, so their text never overlaps. */
+@keyframes view-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: view-out 150ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: view-in 250ms ease-out 150ms both;
+}
+
+/* Lets the last line of the CV scroll clear of the notice. */
+@media screen {
+  html.plain:has(.scene-notice:not(:empty, [hidden])) {
+    scroll-padding-bottom: var(--scene-notice-height);
+  }
+
+  html.plain:has(.scene-notice:not(:empty, [hidden])) body {
+    padding-bottom: var(--scene-notice-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-notice .planet-moon,
+  #view-in-3d:not([hidden]),
+  #view-in-3d .planet-moon {
+    animation: none;
+  }
+}
+
+/* Wide enough for a box beside the 40rem CV column. */
+@media (min-width: 64rem) {
+  .scene-notice:not(:empty, [hidden]) {
+    inset: auto 1.5rem 1.5rem auto;
+    width: auto;
+    padding: 0 0.75rem;
+    border-width: 1px;
+  }
+}
+
 @media print {
+  .scene-notice:not(:empty, [hidden]) {
+    display: none;
+  }
+
   @page {
     size: auto;
     margin: 16mm 18mm;
