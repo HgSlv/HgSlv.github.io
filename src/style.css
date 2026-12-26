@@ -6,7 +6,8 @@
   --accent: #e9d27a;
   --dot: #6b7480;
   --panel-right: 31.5rem;
-  --loading-bar: 2.75rem;
+  --tap-size: 2.75rem;
+  --loading-bar: var(--tap-size);
   --galaxy-ratio: 1.0245;
   /* The Sun's position in milky-way.jpg. */
   --sun-x: 50%;
@@ -64,7 +65,7 @@ button {
   background: var(--surface);
   border: 1px solid var(--dot);
   padding: 0.5rem 0.75rem;
-  min-height: 2.75rem;
+  min-height: var(--tap-size);
   cursor: pointer;
 }
 
@@ -413,6 +414,8 @@ a {
 .cue-finger {
   fill: currentColor;
   fill-opacity: 0.25;
+  --travel: -28px;
+  animation: cue-slide var(--cue-timing);
 }
 
 .cue-trail {
@@ -421,20 +424,12 @@ a {
   opacity: 0.35;
   transform-box: fill-box;
   transform-origin: bottom;
-}
-
-.cue-finger {
-  --travel: -28px;
-  animation: cue-slide var(--cue-timing);
+  animation: cue-trail var(--cue-timing);
 }
 
 .cue-wheel {
   --travel: 9px;
   animation: cue-slide var(--cue-timing);
-}
-
-.cue-trail {
-  animation: cue-trail var(--cue-timing);
 }
 
 .cue-key {
@@ -638,12 +633,14 @@ html.plain .cv-header img {
   animation: view-in 250ms ease-out 150ms both;
 }
 
-html.plain:has(.scene-loading:not(:empty, [hidden])) {
-  scroll-padding-bottom: var(--loading-bar);
-}
+@media screen {
+  html.plain:has(.scene-loading:not(:empty, [hidden])) {
+    scroll-padding-bottom: var(--loading-bar);
+  }
 
-html.plain:has(.scene-loading:not(:empty, [hidden])) body {
-  padding-bottom: var(--loading-bar);
+  html.plain:has(.scene-loading:not(:empty, [hidden])) body {
+    padding-bottom: var(--loading-bar);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -667,10 +664,6 @@ html.plain:has(.scene-loading:not(:empty, [hidden])) body {
 @media print {
   .scene-loading:not(:empty, [hidden]) {
     display: none;
-  }
-
-  html.plain:has(.scene-loading:not(:empty, [hidden])) body {
-    padding-bottom: 0;
   }
 
   @page {

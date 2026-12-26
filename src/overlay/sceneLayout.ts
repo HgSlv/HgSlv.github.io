@@ -1,4 +1,4 @@
-import { byId } from "./dom";
+import { byId, prefersReducedMotion } from "./dom";
 
 // The page ships as the plain CV; printing switches back to it.
 export function showSceneLayout(start: () => void): void {
@@ -18,10 +18,7 @@ export function showSceneLayout(start: () => void): void {
       "3D view shown. The Full CV button has the text version.";
     if (moveFocus) byId("panel-body").focus();
   };
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  if (reducedMotion || !("startViewTransition" in document)) change();
+  if (prefersReducedMotion() || !("startViewTransition" in document)) change();
   else {
     // In a hidden tab the browser skips the fade and rejects this; the switch still happens.
     document.startViewTransition(change).ready.catch(() => {});

@@ -19,10 +19,8 @@ describe("openScene", () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.resetAllMocks();
     vi.restoreAllMocks();
-    reveal.mockReset();
-    indicate.mockReset();
-    offer.mockReset();
   });
 
   function open(): Promise<void> {
