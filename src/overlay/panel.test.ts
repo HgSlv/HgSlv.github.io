@@ -6,14 +6,14 @@ describe("createPanel", () => {
   const removeCue = vi.fn();
 
   beforeEach(() => {
-    const element = () => ({
+    const stubElement = () => ({
       append: () => {},
       classList: { toggle: () => {} },
     });
     vi.stubGlobal("document", {
-      createElement: element,
+      createElement: stubElement,
       getElementById: (id: string) =>
-        id === "gesture-cue" ? { remove: removeCue } : element(),
+        id === "gesture-cue" ? { remove: removeCue } : stubElement(),
     });
   });
 

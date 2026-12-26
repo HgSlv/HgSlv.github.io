@@ -5,30 +5,29 @@ import { byId } from "./overlay/dom";
 // Slower than this, the visitor is well into the CV and swapping it away would only disrupt.
 const LOADING_LIMIT_MS = 20_000;
 
-// Scrolled further than this share of the screen counts as reading; a nudge does not.
-const READING_SCROLL = 0.25;
+const MIN_SCREENS_SCROLLED_WHEN_READING = 0.25;
 
-const status = byId("scene-loading");
+const loadingStatus = byId("scene-loading");
 const viewButton = byId<HTMLButtonElement>("view-in-3d");
-const planet = viewButton.querySelector("svg")!;
+const planetIcon = viewButton.querySelector("svg")!;
 
 void openScene({
-  // Imported here so the CV and the status don't wait for three.js, and so
-  // any failure in it, such as WebGL being unavailable, is caught.
-  load: async () => {
+  // Imported here so the CV doesn't wait for three.js and a failure in it, such as no WebGL, is caught.
+  loadScene: async () => {
     const { sceneReady, revealScene } = await import("./script");
     await sceneReady;
     return revealScene;
   },
-  indicate: (loading) => {
-    status.replaceChildren(
-      ...(loading ? [planet.cloneNode(true), "Loading 3D view…"] : []),
+  indicateLoading: (loading) => {
+    loadingStatus.replaceChildren(
+      ...(loading ? [planetIcon.cloneNode(true), "Loading 3D view…"] : []),
     );
   },
-  limitMs: LOADING_LIMIT_MS,
-  isReading: () => window.scrollY > window.innerHeight * READING_SCROLL,
-  offer: (reveal) => {
-    viewButton.addEventListener("click", reveal, { once: true });
+  loadingLimitMs: LOADING_LIMIT_MS,
+  isReadingCv: () =>
+    window.scrollY > window.innerHeight * MIN_SCREENS_SCROLLED_WHEN_READING,
+  offerScene: (revealScene) => {
+    viewButton.addEventListener("click", revealScene, { once: true });
     viewButton.hidden = false;
     byId("view-status").textContent =
       "3D view ready. Use the View in 3D button to open it.";

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 const textureLoader = new THREE.TextureLoader();
-const loads = new Map<string, Promise<unknown>>();
+const loadsByFile = new Map<string, Promise<unknown>>();
 
 export function loadColorTexture(file: string): THREE.Texture {
   let texture!: THREE.Texture;
@@ -12,7 +12,7 @@ export function loadColorTexture(file: string): THREE.Texture {
   });
   // Nobody waits for most textures, so their failure must not go unhandled.
   load.catch(() => {});
-  loads.set(file, load);
+  loadsByFile.set(file, load);
   texture.colorSpace = THREE.SRGBColorSpace;
   // Keeps coastlines sharp where the sphere curves away; three caps it at the GPU's limit.
   texture.anisotropy = 8;
@@ -20,6 +20,6 @@ export function loadColorTexture(file: string): THREE.Texture {
 }
 
 export async function textureLoaded(file: string): Promise<void> {
-  if (!loads.has(file)) throw new Error(`${file} was never requested`);
-  await loads.get(file);
+  if (!loadsByFile.has(file)) throw new Error(`${file} was never requested`);
+  await loadsByFile.get(file);
 }

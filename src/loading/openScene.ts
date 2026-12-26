@@ -1,32 +1,39 @@
+export type RevealScene = () => void;
+
 export interface Opening {
-  // Resolves, once the scene can be shown, to the function that shows it.
-  load: () => Promise<() => void>;
-  indicate: (loading: boolean) => void;
-  limitMs: number;
+  loadScene: () => Promise<RevealScene>;
+  indicateLoading: (loading: boolean) => void;
+  loadingLimitMs: number;
   // Someone reading the CV is offered the scene instead of having the CV swapped away.
-  isReading: () => boolean;
-  offer: (reveal: () => void) => void;
+  isReadingCv: () => boolean;
+  offerScene: (revealScene: RevealScene) => void;
 }
 
 // The CV is already on the page, so a load that fails or overruns just leaves it there.
 export async function openScene(opening: Opening): Promise<void> {
-  const { load, indicate, limitMs, isReading, offer } = opening;
+  const {
+    loadScene,
+    indicateLoading,
+    loadingLimitMs,
+    isReadingCv,
+    offerScene,
+  } = opening;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const overrun = new Promise<never>((_, reject) => {
     timer = setTimeout(
-      () => reject(new Error(`not ready after ${limitMs} ms`)),
-      limitMs,
+      () => reject(new Error(`not ready after ${loadingLimitMs} ms`)),
+      loadingLimitMs,
     );
   });
-  indicate(true);
+  indicateLoading(true);
   try {
-    const reveal = await Promise.race([load(), overrun]);
-    if (isReading()) offer(reveal);
-    else reveal();
+    const revealScene = await Promise.race([loadScene(), overrun]);
+    if (isReadingCv()) offerScene(revealScene);
+    else revealScene();
   } catch (error) {
     console.warn("Keeping the plain CV: the 3D view did not load.", error);
   } finally {
     clearTimeout(timer);
-    indicate(false);
+    indicateLoading(false);
   }
 }
