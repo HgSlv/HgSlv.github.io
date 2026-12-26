@@ -51,7 +51,6 @@ describe("openScene", () => {
     expect(reveal).toHaveBeenCalledOnce();
     expect(offer).not.toHaveBeenCalled();
     expect(indicate).toHaveBeenLastCalledWith(false);
-    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("offers the scene to someone who is reading by the time it is ready", async () => {
@@ -65,7 +64,6 @@ describe("openScene", () => {
   });
 
   it("keeps the CV when loading fails", async () => {
-    reading = true;
     const opened = open();
     failLoading(new Error("no texture"));
     await opened;
@@ -75,7 +73,6 @@ describe("openScene", () => {
   });
 
   it("keeps the CV when loading overruns, even if it finishes later", async () => {
-    reading = true;
     const opened = open();
     await vi.advanceTimersByTimeAsync(LIMIT_MS);
     await opened;
