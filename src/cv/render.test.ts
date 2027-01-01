@@ -14,6 +14,20 @@ describe("renderSection", () => {
     expect(html).not.toContain("<b>");
   });
 
+  it("leaves out hidden groups", () => {
+    const html = renderSection({
+      id: "x",
+      level: 2,
+      heading: "X",
+      groups: [
+        { items: [{ text: "Shown" }] },
+        { hidden: true, items: [{ text: "Parked" }] },
+      ],
+    });
+    expect(html).toContain("Shown");
+    expect(html).not.toContain("Parked");
+  });
+
   it("opens web links in a new tab, but not mail links", () => {
     const html = renderSection({
       id: "x",
@@ -43,8 +57,9 @@ describe("renderAll", () => {
       "INTERSPORT Digital, Heilbronn",
       "ePages, Hamburg",
       "Moloni, Lisbon",
-      "Education",
+      "Education, Vila Real",
       "Skills",
+      "Projects",
       "Languages and interests",
     ]);
   });

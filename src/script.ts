@@ -139,8 +139,11 @@ function startScene() {
   startJourney({
     ids: sections.map(({ id }) => id),
     canvas: byId("scene"),
+    panel: byId("panel"),
     panelBody: byId("panel-body"),
     fullCv: setUpFullCv(),
+    previousButton: byId("previous-section"),
+    nextButton: byId("next-section"),
     show: (index, announce) => {
       panel.show(index, announce);
       const { id } = sections[index];
