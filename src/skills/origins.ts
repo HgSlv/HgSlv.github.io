@@ -1,7 +1,7 @@
 import { sections } from "../cv/cv";
 
-// The one skill a project's text names.
-export const PROJECT_SKILL = "React";
+// The one skill a shown project's text names.
+export const PROJECT_SKILL = "TypeScript";
 
 export interface SkillGroup {
   jobId: string;

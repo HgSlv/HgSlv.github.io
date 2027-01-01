@@ -50,7 +50,29 @@
         aria-label="Section content"
       ></div>
       <footer class="panel-footer">
-        <div id="panel-dots" class="dots" aria-hidden="true"></div>
+        <div class="pager">
+          <button
+            id="previous-section"
+            class="arrow"
+            type="button"
+            aria-label="Previous section"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <div id="panel-dots" class="dots" aria-hidden="true"></div>
+          <button
+            id="next-section"
+            class="arrow"
+            type="button"
+            aria-label="Next section"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
         <p id="panel-status" class="visually-hidden" aria-live="polite"></p>
       </footer>
       <div id="gesture-cue" class="gesture-cue" aria-hidden="true">
@@ -67,12 +89,12 @@
           <circle class="cue-finger" cx="20" cy="46" r="8" />
         </svg>
         <svg class="cue-mouse" width="64" height="56" viewBox="0 0 64 56">
-          <rect x="6" y="3" width="24" height="38" rx="12" />
-          <path class="cue-wheel" d="M18 10v7" />
-          <path d="M12 47l6 6 6-6" />
+          <rect x="6" y="15" width="24" height="38" rx="12" />
+          <path class="cue-wheel" d="M18 27v7" />
+          <path d="M12 9l6-6 6 6" />
           <g class="cue-key">
-            <rect x="38" y="15" width="24" height="24" rx="4" />
-            <path d="M50 21v12M45 28l5 5 5-5" />
+            <rect x="38" y="27" width="24" height="24" rx="4" />
+            <path d="M44 39h12M51 34l5 5-5 5" />
           </g>
         </svg>
       </div>

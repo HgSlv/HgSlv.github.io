@@ -11,6 +11,7 @@ export interface Item {
 
 export interface Group {
   label?: string;
+  hidden?: true;
   items: Item[];
 }
 
@@ -20,7 +21,6 @@ export interface Section {
   heading: string;
   meta?: string;
   avatar?: true;
-  hidden?: true;
   paragraphs?: string[];
   bullets?: string[];
   groups?: Group[];
@@ -48,7 +48,7 @@ export function contactLinks({ email, pdf }: Contact): Link[] {
 const SUMMARY =
   "For 13 years I’ve built the e-commerce systems where the money moves: checkouts, payments and the integrations merchants depend on.";
 
-const allSections: readonly Section[] = [
+export const sections: readonly Section[] = [
   {
     id: "intro",
     level: 1,
@@ -64,7 +64,7 @@ const allSections: readonly Section[] = [
   {
     id: "education",
     level: 2,
-    heading: "Education",
+    heading: "Education, Vila Real",
     paragraphs: [
       "B.S. in Electrical and Computer Engineering",
       "Universidade de Trás-os-Montes e Alto Douro",
@@ -162,11 +162,20 @@ const allSections: readonly Section[] = [
   },
   {
     id: "projects",
-    hidden: true,
     level: 2,
     heading: "Projects",
     groups: [
       {
+        items: [
+          {
+            text: "Kassandra",
+            url: "https://hgslv.github.io/kassandra/",
+            note: "A TypeScript command-line tool that turns a folder of code, or of Mermaid diagrams, into one SVG you can zoom into.",
+          },
+        ],
+      },
+      {
+        hidden: true,
         items: [
           {
             text: "React Portfolio Allocator and rebalancer",
@@ -177,6 +186,12 @@ const allSections: readonly Section[] = [
             note: "Basically a Bingo game for https://adventofcode.com/2021/day/4. Shows coding style and naming",
           },
         ],
+      },
+    ],
+    links: [
+      {
+        label: "Kassandra on npm",
+        url: "https://www.npmjs.com/package/kassandra",
       },
     ],
   },
@@ -201,5 +216,3 @@ const allSections: readonly Section[] = [
     links: contactLinks(contact),
   },
 ];
-
-export const sections = allSections.filter(({ hidden }) => !hidden);

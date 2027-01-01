@@ -35,20 +35,20 @@ describe("createWheelGesture", () => {
   it("turns a burst of small deltas into exactly one step", () => {
     const clock = { time: 0 };
     const gesture = createWheelGesture(() => clock.time);
-    expect(burst(gesture, 0, 5, clock)).toBe(1);
+    expect(burst(gesture, 0, -5, clock)).toBe(1);
   });
 
   it("steps again after the wheel has been quiet", () => {
     const clock = { time: 0 };
     const gesture = createWheelGesture(() => clock.time);
-    burst(gesture, 0, 5, clock);
-    expect(burst(gesture, 1000, 5, clock)).toBe(1);
+    burst(gesture, 0, -5, clock);
+    expect(burst(gesture, 1000, -5, clock)).toBe(1);
   });
 
-  it("takes the direction from the sign", () => {
+  it("goes back when rolled down", () => {
     const clock = { time: 0 };
     const gesture = createWheelGesture(() => clock.time);
-    expect(burst(gesture, 0, -5, clock)).toBe(-1);
+    expect(burst(gesture, 0, 5, clock)).toBe(-1);
   });
 
   it("ignores a burst that never reaches the threshold", () => {
@@ -62,6 +62,8 @@ describe("createWheelGesture", () => {
 
 describe("keyToDelta", () => {
   it("maps the navigation keys and ignores others", () => {
+    expect(keyToDelta("ArrowLeft")).toBe(-1);
+    expect(keyToDelta("ArrowRight")).toBe(1);
     expect(keyToDelta("ArrowUp")).toBe(-1);
     expect(keyToDelta("PageUp")).toBe(-1);
     expect(keyToDelta("ArrowDown")).toBe(1);

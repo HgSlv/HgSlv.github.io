@@ -47,12 +47,12 @@ function createMoon(): MovingBody & { plane: THREE.Group } {
   };
 }
 
-/** Puts the Moon on its orbit around Earth's tilted, non-spinning carrier. */
-export function addMoon(earthCarrier: THREE.Object3D): MovingBody {
+/** Puts the Moon on its orbit, in a frame centred on Earth and tilted with its axis. */
+export function addMoon(tiltedFrame: THREE.Object3D): MovingBody {
   const eclipticFrame = createEclipticFrame();
   const moon = createMoon();
   eclipticFrame.add(moon.plane);
-  earthCarrier.add(eclipticFrame);
+  tiltedFrame.add(eclipticFrame);
   return moon;
 }
 

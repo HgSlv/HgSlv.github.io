@@ -4,7 +4,7 @@ Personal CV of Hugo da Silva, built on a 3D solar-system scene (Three.js, Vite, 
 
 Big shoutout to the folks over at [SuboptimalEng's three-js-games](https://github.com/SuboptimalEng/three-js-games.git) for their awesome Three.js example.
 
-Earth has company too: the Moon (true distance, tidally locked) plus the ISS and Hubble, with their models scaled up so you can spot them. Move between CV sections with scroll, the Up/Down or PageUp/PageDown keys, or a vertical swipe; drag to orbit sideways. The "Full CV" button shows everything as one document.
+Earth has company too: the Moon (true distance, tidally locked) plus the ISS and Hubble, with their models scaled up so you can spot them. Move between CV sections with the arrows beside the dots, scroll, the arrow or PageUp/PageDown keys, or a vertical swipe; drag to orbit sideways. The "Full CV" button shows everything as one document.
 
 Around them swarm all ~17,000 active satellites (blue: low orbit, green: medium, orange: geostationary), from a [CelesTrak](https://celestrak.org) snapshot. Refresh it with `node scripts/update-satellites.mjs`.
 

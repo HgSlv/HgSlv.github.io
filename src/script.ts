@@ -10,6 +10,7 @@ import {
   earthCarrier,
   tick,
   setCityFill,
+  startAtBerlinDaylight,
 } from "./solar-system/solarSystem";
 import { EARTH } from "./solar-system/bodies";
 import { createMarkers } from "./places/markers";
@@ -17,7 +18,7 @@ import { createMonuments } from "./places/monuments";
 import { cityStops, type CityStop } from "./places/places";
 import { sections } from "./cv/cv";
 import { startJourney } from "./journey/input";
-import { byId } from "./overlay/dom";
+import { byId, prefersReducedMotion } from "./overlay/dom";
 import { setUpFullCv } from "./overlay/fullCv";
 import { createPanel } from "./overlay/panel";
 import { createCluster } from "./skills/cluster";
@@ -116,9 +117,17 @@ function showGalaxyAtOnce() {
   );
 }
 
+// Only on the intro: elsewhere a city would turn to night while someone reads.
+function daysPassOn(sectionId: string): boolean {
+  return sectionId === "intro" && !prefersReducedMotion();
+}
+
 function updateFrame(timestamp: number) {
   timer.update(timestamp);
-  tick(Math.min(timer.getDelta(), MAX_FRAME_SECONDS));
+  tick(
+    Math.min(timer.getDelta(), MAX_FRAME_SECONDS),
+    daysPassOn(currentSectionId),
+  );
   director.update(timestamp / 1000);
   sceneInit.follow(earth, director.aim());
   cluster.update(cameraPose(), director.progress());
@@ -139,12 +148,18 @@ function startScene() {
   startJourney({
     ids: sections.map(({ id }) => id),
     canvas: byId("scene"),
+    panel: byId("panel"),
     panelBody: byId("panel-body"),
     fullCv: setUpFullCv(),
+    previousButton: byId("previous-section"),
+    nextButton: byId("next-section"),
     show: (index, announce) => {
       panel.show(index, announce);
       const { id } = sections[index];
-      if (previousIndex === undefined && id === "more") showGalaxyAtOnce();
+      if (previousIndex === undefined) {
+        if (id === "more") showGalaxyAtOnce();
+        if (daysPassOn(id)) startAtBerlinDaylight();
+      }
       currentSectionId = id;
       markers.show(cityStops[id]?.place ?? null);
       setCityFill(id in cityStops);

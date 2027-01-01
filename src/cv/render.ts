@@ -60,7 +60,10 @@ function renderLinks(links: Section["links"] = []): string {
 }
 
 export function renderSection(section: Section): string {
-  const groups = (section.groups ?? []).map(renderGroup).join("");
+  const groups = (section.groups ?? [])
+    .filter(({ hidden }) => !hidden)
+    .map(renderGroup)
+    .join("");
   return `<section class="cv-section">${renderHeader(section)}${renderParagraphs(section.paragraphs)}${renderBullets(section.bullets)}${groups}${renderLinks(section.links)}</section>`;
 }
 

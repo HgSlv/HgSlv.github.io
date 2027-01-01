@@ -6,7 +6,7 @@ export function clampStep(index: number, delta: number, count: number): number {
   return Math.min(Math.max(index + delta, 0), count - 1);
 }
 
-// One gesture is one step: trackpad inertia keeps the lock alive until the wheel goes quiet.
+// Rolling up moves forward. One gesture is one step: trackpad inertia keeps the lock alive until the wheel goes quiet.
 export function createWheelGesture(
   now: () => number,
 ): (deltaY: number) => number {
@@ -25,17 +25,17 @@ export function createWheelGesture(
     travelled += deltaY;
     if (Math.abs(travelled) < WHEEL_STEP_THRESHOLD) return 0;
     locked = true;
-    return Math.sign(travelled);
+    return -Math.sign(travelled);
   };
 }
 
 export function keyToDelta(key: string): number {
-  if (key === "ArrowUp" || key === "PageUp") return -1;
-  if (key === "ArrowDown" || key === "PageDown") return 1;
+  if (["ArrowLeft", "ArrowUp", "PageUp"].includes(key)) return -1;
+  if (["ArrowRight", "ArrowDown", "PageDown"].includes(key)) return 1;
   return 0;
 }
 
-// Swiping up moves forward, like scrolling down.
+// Swiping up moves forward, like rolling the wheel up.
 export function swipeToDelta(dx: number, dy: number): number {
   if (Math.abs(dy) <= SWIPE_MIN_DISTANCE || Math.abs(dy) <= Math.abs(dx)) {
     return 0;
