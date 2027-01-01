@@ -59,6 +59,18 @@ describe("placeAt", () => {
     expect(backwards.mesh.rotation.y).toBeLessThan(0);
   });
 
+  it("can move the orbit ahead without turning the body", () => {
+    const body = {
+      mesh: new THREE.Object3D(),
+      spinSpeed: 1,
+      carrier: new THREE.Object3D(),
+      orbit: { semiMajorAxis: 5, eccentricity: 0, orbitSpeed: 1 },
+    };
+    placeAt([body], 0, Math.PI);
+    expect(body.carrier.position.x).toBeCloseTo(-5);
+    expect(body.mesh.rotation.y).toBe(0);
+  });
+
   it("moves the orbit carrier, not the spinning mesh", () => {
     const body = {
       mesh: new THREE.Object3D(),

@@ -46,9 +46,14 @@ export function orbitalPosition(
   );
 }
 
-export function placeAt(bodies: readonly MovingBody[], seconds: number): void {
+export function placeAt(
+  bodies: readonly MovingBody[],
+  seconds: number,
+  orbitSeconds = seconds,
+): void {
   for (const { mesh, spinSpeed, carrier, orbit } of bodies) {
     mesh.rotation.y = spinSpeed * seconds;
-    if (carrier && orbit) orbitalPosition(orbit, seconds, carrier.position);
+    if (carrier && orbit)
+      orbitalPosition(orbit, orbitSeconds, carrier.position);
   }
 }

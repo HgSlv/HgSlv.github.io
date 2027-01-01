@@ -3,7 +3,7 @@ import type { Orbit } from "./motion";
 const EARTH_RADIUS = 0.6371;
 const EARTH_DISTANCE = 149.6; // average Earth–Sun distance, in millions of km
 // Slow enough that the light holds still while someone reads.
-const YEAR_IN_SECONDS = 86_400;
+export const YEAR_IN_SECONDS = 86_400;
 // Speeds are in radians per second.
 const EARTH_ORBIT_SPEED = (2 * Math.PI) / YEAR_IN_SECONDS; // stands in for 107,000 km/h
 const EARTH_SPIN_SPEED = EARTH_ORBIT_SPEED / 1674.4; // scaled from the 1674.4 km/h equatorial speed

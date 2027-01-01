@@ -1,10 +1,12 @@
 import * as THREE from "three";
 import { radialGradientTexture } from "../radialGradientTexture";
-import { SUN, PLANETS, EARTH } from "./bodies";
+import { SUN, PLANETS, EARTH, YEAR_IN_SECONDS } from "./bodies";
 import { createBody, createTiltedAxis } from "./bodyMesh";
 import { addArtificialSatellites, addMoon } from "./earthSatellites";
+import { createFastForward } from "./fastForward";
 import { placeAt, type MovingBody } from "./motion";
 import { createSatelliteSwarm } from "./satelliteSwarm";
+import { skyRotation, solarHoursAt } from "./timeOfDay";
 
 function linearColor(hex: number): THREE.Color {
   return new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
@@ -19,6 +21,10 @@ const CITY_SHADE_FILL = 0.6 * Math.PI;
 const NIGHT_SIDE_COLOR = linearColor(0x404a66);
 // Puts the Sun behind and left of the camera, so buildings get a lit and a shaded side.
 const START_ORBIT_DEGREES = 30;
+// What that makes the time over Europe.
+const START_SOLAR_HOURS = 16;
+const DAY_SECONDS = 12;
+const DAYS_PER_YEAR = 365.25;
 const NO_RANGE_LIMIT = 0;
 const NO_DECAY = 0;
 export const EUROPE_AND_AFRICA_LONGITUDE = 15;
@@ -65,8 +71,12 @@ const sun = {
   mesh: createBody(SUN, THREE.MeshBasicMaterial),
   spinSpeed: SUN.spinSpeed,
 };
+// The camera stays over Europe, so Earth's spin shows as everything else turning the other way.
+const sky = new THREE.Group();
+const moonSky = new THREE.Group();
+sky.add(createTiltedAxis(sun.mesh, SUN));
 solarSystem.add(
-  createTiltedAxis(sun.mesh, SUN),
+  sky,
   createSunGlow(),
   new THREE.PointLight(
     SUNLIGHT_COLOR,
@@ -80,7 +90,7 @@ solarSystem.add(
 const planets = PLANETS.map((planet) => {
   const mesh = createBody(planet, THREE.MeshStandardMaterial);
   const carrier = createTiltedAxis(mesh, planet);
-  solarSystem.add(carrier);
+  (planet === EARTH ? solarSystem : sky).add(carrier);
   return { mesh, spinSpeed: planet.spinSpeed, carrier, orbit: planet };
 });
 const earthPlanet = planets[PLANETS.indexOf(EARTH)];
@@ -88,11 +98,9 @@ export const earth = earthPlanet.mesh;
 export const earthCarrier = earthPlanet.carrier;
 turnToFaceCamera(earth, EUROPE_AND_AFRICA_LONGITUDE);
 
-const movingBodies: readonly MovingBody[] = [
-  sun,
-  ...planets,
-  addMoon(earthPlanet.carrier),
-];
+const sunAndPlanets: readonly MovingBody[] = [sun, ...planets];
+earthPlanet.carrier.add(moonSky);
+const moon = addMoon(moonSky);
 const swarm = createSatelliteSwarm();
 earthPlanet.carrier.add(swarm.points);
 const moveArtificialSatellites = addArtificialSatellites(
@@ -102,11 +110,32 @@ const moveArtificialSatellites = addArtificialSatellites(
 
 let simulatedSeconds =
   THREE.MathUtils.degToRad(START_ORBIT_DEGREES) / EARTH.orbitSpeed;
-placeAt(movingBodies, simulatedSeconds);
+const day = createFastForward(DAY_SECONDS);
+const year = createFastForward(DAY_SECONDS * DAYS_PER_YEAR);
+tick(0, false);
 
-export function tick(elapsedSeconds: number): void {
+// Europe faces the camera, so this is about the daylight Berlin has now.
+export function startAtCurrentDaylight(): void {
+  const solarHours = solarHoursAt(new Date(), EUROPE_AND_AFRICA_LONGITUDE);
+  day.skipTo((solarHours - START_SOLAR_HOURS) / 24);
+}
+
+// The satellites keep their own pace: next to a day this short they would seem to fly backwards.
+export function tick(elapsedSeconds: number, daysPass: boolean): void {
   simulatedSeconds += elapsedSeconds;
-  placeAt(movingBodies, simulatedSeconds);
+  const daysAhead = day.advance(elapsedSeconds, daysPass);
+  const yearsAhead = year.advance(elapsedSeconds, daysPass);
+  placeAt(
+    sunAndPlanets,
+    simulatedSeconds,
+    simulatedSeconds + yearsAhead * YEAR_IN_SECONDS,
+  );
+  placeAt([moon], simulatedSeconds);
+  // Circling the Sun takes one turn a year off the days, so Earth spins once more than it has days.
+  const earthTurns = daysAhead + yearsAhead;
+  skyRotation(earthTurns, EARTH.axialTiltDegrees, sky.quaternion);
+  earthCarrier.position.applyQuaternion(sky.quaternion);
+  moonSky.rotation.y = -2 * Math.PI * earthTurns;
   swarm.update(simulatedSeconds);
   moveArtificialSatellites();
 }
