@@ -55,15 +55,15 @@ describe("createPanel", () => {
     const { toggle } = body.classList;
     const panel = createPanel(sections);
     panel.show(0, false);
-    expect(toggle).toHaveBeenLastCalledWith("more", false);
+    expect(toggle).toHaveBeenLastCalledWith("text-continues", false);
     body.scrollHeight = 150;
     panel.show(1, false);
-    expect(toggle).toHaveBeenLastCalledWith("more", true);
+    expect(toggle).toHaveBeenLastCalledWith("text-continues", true);
     body.scrollTop = 50;
     const [event, onScroll] = body.addEventListener.mock.lastCall!;
     expect(event).toBe("scroll");
     onScroll();
-    expect(toggle).toHaveBeenLastCalledWith("more", false);
+    expect(toggle).toHaveBeenLastCalledWith("text-continues", false);
   });
 
   it.each([

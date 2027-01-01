@@ -109,7 +109,7 @@ button {
   scrollbar-color: var(--muted) transparent;
 }
 
-.panel-body.more {
+.panel-body.text-continues {
   box-shadow: inset 0 -1px var(--dot);
 }
 
@@ -143,14 +143,6 @@ button {
   border: none;
   outline-offset: -4px;
   touch-action: manipulation;
-}
-
-.arrow svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .arrow[aria-disabled="true"] {
@@ -446,13 +438,17 @@ a {
   pointer-events: none;
 }
 
+.arrow svg,
 .gesture-cue svg {
-  display: block;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.gesture-cue svg {
+  display: block;
 }
 
 .gesture-cue .cue-touch {

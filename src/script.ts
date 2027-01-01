@@ -10,7 +10,7 @@ import {
   earthCarrier,
   tick,
   setCityFill,
-  startAtCurrentDaylight,
+  startAtBerlinDaylight,
 } from "./solar-system/solarSystem";
 import { EARTH } from "./solar-system/bodies";
 import { createMarkers } from "./places/markers";
@@ -156,9 +156,9 @@ function startScene() {
     show: (index, announce) => {
       panel.show(index, announce);
       const { id } = sections[index];
-      if (previousIndex === undefined && id === "more") showGalaxyAtOnce();
-      if (previousIndex === undefined && daysPassOn(id)) {
-        startAtCurrentDaylight();
+      if (previousIndex === undefined) {
+        if (id === "more") showGalaxyAtOnce();
+        if (daysPassOn(id)) startAtBerlinDaylight();
       }
       currentSectionId = id;
       markers.show(cityStops[id]?.place ?? null);

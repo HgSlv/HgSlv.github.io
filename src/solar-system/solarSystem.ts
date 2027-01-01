@@ -6,7 +6,7 @@ import { addArtificialSatellites, addMoon } from "./earthSatellites";
 import { createFastForward } from "./fastForward";
 import { placeAt, type MovingBody } from "./motion";
 import { createSatelliteSwarm } from "./satelliteSwarm";
-import { skyRotation, solarHoursAt } from "./timeOfDay";
+import { DEGREES_PER_HOUR, skyRotation, solarHoursAt } from "./timeOfDay";
 
 function linearColor(hex: number): THREE.Color {
   return new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
@@ -21,8 +21,10 @@ const CITY_SHADE_FILL = 0.6 * Math.PI;
 const NIGHT_SIDE_COLOR = linearColor(0x404a66);
 // Puts the Sun behind and left of the camera, so buildings get a lit and a shaded side.
 const START_ORBIT_DEGREES = 30;
-// What that makes the time over Europe.
-const START_SOLAR_HOURS = 16;
+const NOON_ORBIT_DEGREES = 90;
+// Approximate, as it leaves out Earth's tilt.
+const START_SOLAR_HOURS =
+  12 + (NOON_ORBIT_DEGREES - START_ORBIT_DEGREES) / DEGREES_PER_HOUR;
 const DAY_SECONDS = 12;
 const DAYS_PER_YEAR = 365.25;
 const NO_RANGE_LIMIT = 0;
@@ -114,8 +116,8 @@ const day = createFastForward(DAY_SECONDS);
 const year = createFastForward(DAY_SECONDS * DAYS_PER_YEAR);
 tick(0, false);
 
-// Europe faces the camera, so this is about the daylight Berlin has now.
-export function startAtCurrentDaylight(): void {
+export function startAtBerlinDaylight(): void {
+  // Close enough: Berlin is at 13.4°.
   const solarHours = solarHoursAt(new Date(), EUROPE_AND_AFRICA_LONGITUDE);
   day.skipTo((solarHours - START_SOLAR_HOURS) / 24);
 }

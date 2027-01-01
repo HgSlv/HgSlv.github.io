@@ -1,3 +1,4 @@
+import { canScroll } from "../overlay/dom";
 import {
   clampStep,
   createWheelGesture,
@@ -18,13 +19,6 @@ export interface JourneyOptions {
   previousButton: HTMLElement;
   nextButton: HTMLElement;
   show: (index: number, announce: boolean) => void;
-}
-
-export function canScroll(element: HTMLElement, direction: number): boolean {
-  const maxScrollTop = element.scrollHeight - element.clientHeight;
-  return direction < 0
-    ? element.scrollTop > 0
-    : element.scrollTop < maxScrollTop - 1;
 }
 
 function wheelPixels(event: WheelEvent): number {

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-const DEGREES_PER_HOUR = 15;
+export const DEGREES_PER_HOUR = 15;
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const earthAxis = new THREE.Vector3();
 
@@ -10,10 +10,7 @@ export function solarHoursAt(now: Date, longitudeDegrees: number): number {
   return utcHours + longitudeDegrees / DEGREES_PER_HOUR;
 }
 
-/**
- * How the sky has turned for a camera that spins along with Earth: the other
- * way round, about Earth's tilted axis.
- */
+/** A camera that spins along with Earth sees the sky turn the other way, about Earth's tilted axis. */
 export function skyRotation(
   earthTurns: number,
   axialTiltDegrees: number,
